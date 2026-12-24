@@ -44,14 +44,16 @@ Full-Stack Software Engineer with 8+ years of technology experience designing, b
 
 ## Professional Experience
 
-### AI Engineer
+### Full-Stack Engineer
 
-GSC (PT. Garuda Satria Cyber Indonesia) - Cybersecurity and AI Auditing
-June 2025 - Present
+Nikel (PT. Ulysses Two) - Financial Technology
+October 2025 - Present
 
-- Own the architecture and end-to-end delivery of an AI security auditing system from solution design through implementation.
-- Build AI video analytics capabilities using video retrieval-augmented generation (Video RAG).
-- Develop LightRAG-based data analytics workflows for retrieval-augmented analysis.
+- Develop full-stack features for a Credit-as-a-Service platform across Go backend services, operations tools, and borrower-facing web portals.
+- Build anchor-based lending capabilities, including anchor and product management, employee whitelists, and borrower registration.
+- Implement secure SFTP-based whitelist processing with validation and acknowledgement files.
+- Deliver repayment and excess-payment features, including virtual account billing, refund decisions, and refund status tracking.
+- Migrate data access from Hasura to Go services and improve identity liveness verification and lender account inquiry flows.
 
 ### Golang Instructor
 
