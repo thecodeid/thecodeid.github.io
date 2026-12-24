@@ -10,31 +10,33 @@ GitHub: <https://github.com/giofahreza>
 
 ## Professional Summary
 
-Full-Stack Software Engineer with 8+ years of technology experience designing, building, testing, deploying, and supporting web applications, backend services, AI systems, and business-critical platforms across cybersecurity, fintech, banking, climate technology, education technology, human resources, logistics, and hospitality. Strong foundation in Go, Rust, PHP, Laravel, Node.js, Python, JavaScript, TypeScript, cloud platforms, SQL and NoSQL databases, APIs, messaging, automation, and secure architecture. Experienced in system design, integration, performance optimization, automated testing, production incident response, legacy modernization, technical mentoring, and end-to-end software delivery.
+Full-Stack Software Engineer with 8+ years of technology experience designing, building, testing, deploying, and supporting web applications, backend services, and business-critical platforms across fintech, banking, climate technology, education technology, human resources, logistics, and hospitality. Currently building anchor-based lending and repayment features for a Credit-as-a-Service platform using Go services and React web applications. Strong foundation in Go, TypeScript, PHP, Node.js, Python, Rust, cloud platforms, SQL and NoSQL databases, APIs, messaging, and secure architecture. Experienced in system design, integration, performance optimization, automated testing, production incident response, legacy modernization, technical mentoring, and end-to-end software delivery.
 
 ## Engineering Strengths
 
-- Backend and Application Engineering: Web applications, backend services, RESTful APIs, gRPC, WebSockets, microservices, integrations, workflow automation
+- Backend and Application Engineering: Go microservices, RESTful APIs, gRPC, WebSockets, third-party integrations, file-processing pipelines, workflow automation
 - System Design and Modernization: Scalable architecture, legacy migration, performance optimization, maintainability, secure design, technical decision-making
-- AI and Data Systems: Retrieval-augmented generation, Video RAG, LightRAG, AI video analytics, data analytics, natural language processing, vector databases
+- AI and Data Systems: Retrieval-augmented generation, natural language processing, vector databases
+- Frontend Engineering: Borrower-facing portals and internal operations tools using React and TypeScript
 - Testing and Code Quality: Unit, integration, and end-to-end testing, code quality automation, defect reduction, clean-code practices, release reliability
 - Production Engineering: Application monitoring, incident response, root-cause analysis, issue resolution, cloud platforms, CI/CD, Docker, service reliability
 - Technical Collaboration: Requirements clarification, stakeholder communication, cross-functional delivery, junior engineer mentoring, technical instruction, knowledge sharing
-- Industry Experience: Artificial intelligence, cybersecurity, financial technology, peer-to-peer lending, neobanking, KYC, QRIS, climate technology, education technology, human resources, logistics, hospitality
+- Industry Experience: Financial technology, Credit as a Service, peer-to-peer lending, neobanking, KYC, QRIS, cybersecurity, artificial intelligence, climate technology, education technology, human resources, logistics, hospitality
 
 ## Technology Stack
 
-- IT Operations and Cloud Platforms: Production support, incident response, root-cause analysis, application monitoring, Git, CI/CD, Docker, Amazon Web Services, Google Cloud Platform, Microsoft Azure, CloudLinux, Ubuntu, Debian, macOS, Windows, Armbian
-- Cybersecurity and Identity: AI security auditing, XChaCha20-Poly1305 encryption, local-first and zero-knowledge architecture, OAuth, API key access controls, authentication and authorization, biometric and PIN authentication, TOTP
-- AI and Data Systems: Retrieval-augmented generation, Video RAG, LightRAG, AI video analytics, AI data analytics, natural language processing, vector databases, embedding models
-- Applications and Integration: Go (Golang), Rust, PHP, Laravel, Node.js, Python, Java, RESTful APIs, gRPC, WebSockets, JSON, microservices, object-oriented programming, model-view-controller architecture
-- Data and Messaging: MySQL, PostgreSQL, SQLite, Microsoft SQL Server, MongoDB, Redis, Apache Kafka, Amazon Simple Queue Service, CSV
-- Frontend and Mobile: JavaScript, TypeScript, Dart, HTML5, CSS3, Bootstrap, Flutter, React Native
-- Testing and Quality: Unit testing, integration testing, end-to-end testing, Jest, Mocha, Selenium, ESLint, Prettier, SonarQube
+- IT Operations and Cloud Platforms: Production support, incident response, root-cause analysis, application monitoring, OpenTelemetry, Git, CI/CD, Docker, Kubernetes, Argo CD, Amazon Web Services, Google Cloud Platform, Microsoft Azure, CloudLinux, Ubuntu, Debian, macOS, Windows, Armbian
+- Cybersecurity and Identity: XChaCha20-Poly1305 encryption, local-first and zero-knowledge architecture, OAuth, API key access controls, authentication and authorization, identity liveness verification, biometric and PIN authentication, TOTP, SFTP with SSH keys
+- AI and Data Systems: Retrieval-augmented generation, natural language processing, vector databases, embedding models
+- Applications and Integration: Go (Golang), Echo, Uber Fx, Rust, PHP, Laravel, Node.js, Python, Java, RESTful APIs, gRPC, WebSockets, JSON, microservices, object-oriented programming, model-view-controller architecture
+- Data and Messaging: PostgreSQL, MySQL, SQLite, Microsoft SQL Server, MongoDB, Redis, GORM, pgx, RabbitMQ, Apache Kafka, Amazon Simple Queue Service, CSV
+- Frontend and Mobile: React, TypeScript, JavaScript, Vite, Tailwind CSS, TanStack Query, Zustand, HTML5, CSS3, Bootstrap, Flutter, Dart, React Native
+- Testing and Quality: Unit testing, integration testing, end-to-end testing, Vitest, Jest, Mocha, Selenium, ESLint, Prettier, SonarQube, golangci-lint
 - Additional Programming Languages: R, C/C++, VB.NET
 
 ## Selected Career Achievements
 
+- Delivered anchor-based lending capabilities spanning partner management, employee whitelist processing, and borrower registration.
 - Protected the organization from $31,000 in losses by diagnosing and resolving a critical issue within weeks.
 - Led the launch of a major business application that automated workflows, reduced manual work by 80%, and generated operational cost savings.
 - Strengthened release controls and service reliability by building unit, integration, and end-to-end test suites that reduced manual testing effort by 70%.
