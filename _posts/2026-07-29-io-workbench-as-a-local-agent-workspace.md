@@ -12,7 +12,7 @@ cover_image: /assets/img/work/io-workbench-icon.svg
 nav_active: /blog/
 body_class: site-body
 stylesheets:
-  - /assets/blog.css
+  - /assets/css/blog.css
 ---
 
 IO Workbench is a local workspace server for the parts of development that usually scatter across terminals, editors, dashboards, and agent sessions.

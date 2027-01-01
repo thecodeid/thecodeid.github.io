@@ -11,7 +11,7 @@ excerpt: "Notes on giving each browser-only tool a shareable URL while keeping t
 nav_active: /blog/
 body_class: site-body
 stylesheets:
-  - /assets/blog.css
+  - /assets/css/blog.css
 ---
 
 Browser-only tools are more useful when every tool can be opened directly. `/json-formatter` and `/2fa` are better than one generic tools page that requires users to search every time.

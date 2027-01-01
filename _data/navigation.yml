@@ -1,6 +1,6 @@
 items:
-  - label: Work
-    url: /
+  - label: Who
+    url: /who/
   - label: Notes
     url: /blog/
   - label: Tools

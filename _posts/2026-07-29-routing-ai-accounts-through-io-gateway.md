@@ -12,7 +12,7 @@ cover_image: /assets/img/work/io-gateway-dashboard.png
 nav_active: /blog/
 body_class: site-body
 stylesheets:
-  - /assets/blog.css
+  - /assets/css/blog.css
 ---
 
 AI tooling becomes hard to operate when every client speaks to a different provider, account, and quota surface. IO Gateway is my attempt to put one operational layer in front of that problem.
