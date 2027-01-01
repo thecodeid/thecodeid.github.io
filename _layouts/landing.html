@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta name="keywords" content="the code, course, software, backend, frontend, it consultant">
+    <meta name="author" content="{{ site.title }}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:image" content="{{ '/assets/img/brand/logo.png' | absolute_url }}">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "{{ '/' | absolute_url }}#website",
+            "url": "{{ '/' | absolute_url }}",
+            "name": "{{ site.title }}"
+          },
+          {
+            "@type": "Organization",
+            "@id": "{{ '/' | absolute_url }}#organization",
+            "url": "{{ '/' | absolute_url }}",
+            "name": "{{ site.title }}",
+            "logo": "{{ '/assets/img/brand/logo.png' | absolute_url }}",
+            "sameAs": [
+              "https://instagram.com/thecodeid",
+              "https://www.linkedin.com/in/thecodeid/"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="icon" href="{{ '/assets/img/brand/favicon.ico' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/vendor/copygen/css/style.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+  </head>
+  <body class="nk-body" data-menu-collapse="lg">
+    {{ content }}
+  </body>
+</html>
