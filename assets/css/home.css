@@ -1,0 +1,5 @@
+/* Small overrides on top of the CopyGen theme. */
+#pricing .pricing-tab-panel,
+#pricing .pricing-tab-panel + .pricing-tab-panel {
+  padding-top: 0;
+}
