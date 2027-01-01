@@ -4,3 +4,4 @@ dist/
 *.png
 .vite-*.log
 .env.local
+!docs/reference/*.png

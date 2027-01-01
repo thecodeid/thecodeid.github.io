@@ -12,7 +12,7 @@ cover_image: /assets/img/work/gitvault-passwords-list.png
 nav_active: /blog/
 body_class: site-body
 stylesheets:
-  - /assets/blog.css
+  - /assets/css/blog.css
 ---
 
 GitVault is built around a simple constraint: the vault data should belong to the user, and sync should not turn the storage provider into the security boundary.

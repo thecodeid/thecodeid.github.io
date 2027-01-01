@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local static server with GitHub Pages-style clean URL fallbacks."""
+"""Preview the site without Ruby: renders the small Jekyll subset this repo uses."""
 
 from __future__ import annotations
 
@@ -20,6 +20,8 @@ FRONT_MATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n?", re.DOTALL)
 POST_FILE_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})-(.+)\.md\Z")
 POST_URL_RE = re.compile(r"\A/blog/(\d{4})/(\d{2})/(\d{2})/([^/]+)/?\Z")
 INCLUDE_RE = re.compile(r"{%\s*include\s+([A-Za-z0-9._/-]+)\s*%}")
+OUTPUT_RE = re.compile(r"{{\s*(.*?)\s*}}")
+NOT_PAGES = {"assets", "game", "scripts", "vendor"}
 
 
 def first_available_port(ports: tuple[int, ...], host: str) -> int:
@@ -146,16 +148,10 @@ def parse_yaml_list(lines: list[str], index: int, indent: int) -> tuple[list[obj
             continue
 
         if ":" in item_text and not item_text.startswith(("http://", "https://")):
-            key, raw_value = item_text.split(":", 1)
-            item_dict: dict[str, object] = {}
-            item_dict[key] = parse_scalar(raw_value.strip()) if raw_value.strip() else None
-
-            child_indent = next_indent(lines, index)
-            if child_indent is not None and child_indent > current_indent:
-                child, index = parse_yaml_dict(lines, index, child_indent)
-                item_dict.update(child)
-
-            items.append(item_dict)
+            # Re-read "- key: value" as the first line of an indented mapping.
+            lines[index - 1] = " " * (indent + 2) + item_text
+            item, index = parse_yaml_dict(lines, index - 1, indent + 2)
+            items.append(item)
             continue
 
         items.append(parse_scalar(item_text))
@@ -349,7 +345,8 @@ class LocalJekyllRenderer:
             return None
 
         page, content = split
-        page["url"] = self.page_url(source_path, request_path)
+        page = {**self.page_defaults(source_path), **page}
+        page["url"] = page.get("permalink") or self.page_url(source_path, request_path)
         return self.render_page(page, content)
 
     def resolve_source_path(self, request_path: str) -> Path | None:
@@ -376,17 +373,29 @@ class LocalJekyllRenderer:
             if candidate.exists() and candidate.is_file():
                 return candidate
 
-        normalized_request = "/" + request_path.strip("/") + "/"
-        for candidate in self.root.glob("*.html"):
-            split = split_front_matter(read_text(candidate))
-            if not split:
-                continue
-            metadata, _ = split
-            permalink = str(metadata.get("permalink", ""))
-            if permalink and "/" + permalink.strip("/") + "/" == normalized_request:
-                return candidate
+        return self.permalinks().get(request_path.strip("/"))
 
-        return None
+    def permalinks(self) -> dict[str, Path]:
+        """Map every `permalink:` in the repo to its source file."""
+        found: dict[str, Path] = {}
+        for path in self.root.rglob("*.html"):
+            top = path.relative_to(self.root).parts[0]
+            if top in NOT_PAGES or top.startswith(("_", ".")):
+                continue
+            split = split_front_matter(read_text(path))
+            if split and split[0].get("permalink"):
+                found[str(split[0]["permalink"]).strip("/")] = path
+        return found
+
+    def page_defaults(self, source_path: Path) -> dict[str, object]:
+        """Front matter defaults from _config.yml whose scope covers this file."""
+        relative = source_path.relative_to(self.root).as_posix()
+        values: dict[str, object] = {}
+        for rule in self.config.get("defaults") or []:
+            scope = rule.get("scope") or {}
+            if scope.get("path") and relative.startswith(f"{scope['path']}/"):
+                values.update(rule.get("values") or {})
+        return values
 
     def page_url(self, source_path: Path, request_path: str) -> str:
         if request_path.endswith("/"):
@@ -396,7 +405,12 @@ class LocalJekyllRenderer:
         return request_path
 
     def render_page(self, page: dict[str, object], content: str) -> str:
-        layout = str(page.get("layout", "")).strip()
+        layout = str(page.get("layout") or "").strip()
+        if layout in {"", "null"}:
+            return self.render_template(content, page)
+        if layout in {"landing", "legal"}:
+            template = read_text(self.root / "_layouts" / f"{layout}.html")
+            return self.render_template(template, page, self.render_template(content, page))
         if layout == "tool":
             return self.document(
                 page,
@@ -414,9 +428,43 @@ class LocalJekyllRenderer:
                 page,
                 self.resume_page(page),
                 include_footer=True,
-                footer_scripts='<script src="/assets/resume.js?v=20260830a" defer></script>',
+                footer_scripts='<script src="/assets/js/resume.js?v=20260830a" defer></script>',
             )
         return self.document(page, content, include_footer=True)
+
+    def render_template(self, text: str, page: dict[str, object], content: str = "") -> str:
+        """Render includes and {{ value | filter }} output tags (no Liquid logic tags)."""
+
+        def include(match: re.Match[str]) -> str:
+            if match.group(1) == "site-header.html":
+                return self.site_header(page)
+            return self.render_template(self.render_includes(match.group(0)), page, content)
+
+        def output(match: re.Match[str]) -> str:
+            expression, *filters = [part.strip() for part in match.group(1).split("|")]
+            value = self.lookup(expression, page, content)
+            for item in filters:
+                name, _, argument = item.partition(":")
+                argument = argument.strip().strip("'\"")
+                if name == "absolute_url":
+                    value = self.absolute_url(str(value))
+                elif name == "escape":
+                    value = escape_attr(value)
+                elif name == "date" and isinstance(value, datetime):
+                    value = value.strftime(argument)
+            return str(value)
+
+        return OUTPUT_RE.sub(output, INCLUDE_RE.sub(include, text))
+
+    def lookup(self, expression: str, page: dict[str, object], content: str) -> object:
+        if expression[:1] in {"'", '"'}:
+            return expression[1:-1]
+        if expression == "content":
+            return content
+        if expression == "site.time":
+            return datetime.now()
+        scope, _, key = expression.partition(".")
+        return ({"page": page, "site": self.config}.get(scope, {})).get(key) or ""
 
     def render_includes(self, content: str) -> str:
         include_root = (self.root / "_includes").resolve()
@@ -457,7 +505,7 @@ class LocalJekyllRenderer:
         )
 
     def head(self, page: dict[str, object]) -> str:
-        site_title = self.config.get("title", "Giofahreza Asady")
+        site_title = self.config.get("title", "The Code Indonesia")
         title = f"{page.get('title')} - {site_title}" if page.get("title") else str(site_title)
         description = (
             page.get("description")
@@ -466,7 +514,7 @@ class LocalJekyllRenderer:
             or ""
         )
         page_url = self.absolute_url(str(page.get("url", "/")))
-        image_url = self.absolute_url(str(page.get("cover_image", "/assets/img/logo.png")))
+        image_url = self.absolute_url(str(page.get("cover_image", "/assets/img/brand/logo.png")))
         theme_color = page.get("theme_color") or "#111111"
         nav_version = self.config.get("nav_asset_version", "20260728c")
         stylesheets = self.stylesheet_tags(page.get("stylesheets", []))
@@ -477,7 +525,7 @@ class LocalJekyllRenderer:
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>{escape_text(title)}</title>
   <meta name="description" content="{escape_attr(description)}">
-  <meta name="author" content="{escape_attr(self.author_name())}">
+  <meta name="author" content="{escape_attr(page.get("author") or self.author_name())}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{escape_attr(page_url)}">
   <meta property="og:locale" content="en_US">
@@ -492,13 +540,13 @@ class LocalJekyllRenderer:
   <meta name="twitter:description" content="{escape_attr(description)}">
   <meta name="twitter:image" content="{escape_attr(image_url)}">
   <meta name="theme-color" content="{escape_attr(theme_color)}">
-  <link rel="icon" type="image/png" href="/assets/img/favicon.ico">
+  <link rel="icon" type="image/png" href="/assets/img/brand/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/assets/fa6-pro/css/all.css">
-  <link rel="stylesheet" href="/assets/nav.css?v={escape_attr(nav_version)}">
-  <script src="/assets/nav.js?v={escape_attr(nav_version)}" defer></script>
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.css">
+  <link rel="stylesheet" href="/assets/css/nav.css?v={escape_attr(nav_version)}">
+  <script src="/assets/js/nav.js?v={escape_attr(nav_version)}" defer></script>
 {stylesheets}
 </head>"""
 
@@ -506,7 +554,7 @@ class LocalJekyllRenderer:
         links = []
         page_url = str(page.get("url", ""))
         nav_active = str(page.get("nav_active", ""))
-        site_title = str(self.config.get("title", "Giofahreza Asady"))
+        site_title = str(self.config.get("title", "The Code Indonesia"))
         brand_label = str(self.config.get("brand_label", "Software · AI · IT Systems"))
 
         for item in self.navigation:
@@ -527,7 +575,7 @@ class LocalJekyllRenderer:
         return f"""<header class="global-header">
   <div class="global-header__inner">
     <a class="global-brand" href="/" aria-label="{escape_attr(site_title)} home">
-      <img src="/assets/img/logo.png" alt="{escape_attr(site_title)}">
+      <img src="/assets/img/brand/logo.png" alt="{escape_attr(site_title)}">
       <span>
         <strong>{escape_text(site_title)}</strong>
         <small>{escape_text(brand_label)}</small>
@@ -545,18 +593,7 @@ class LocalJekyllRenderer:
 </header>"""
 
     def site_footer(self) -> str:
-        site_title = str(self.config.get("title", "Giofahreza Asady"))
-        return f"""<footer class="site-footer">
-  <div class="site-footer__inner">
-    <p>&copy; {datetime.now().year} {escape_text(site_title)}. All rights reserved.</p>
-    <div class="site-footer__links">
-      <a href="https://github.com/giofahreza" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://linkedin.com/in/giofahreza" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://medium.com/@giofahreza" target="_blank" rel="noopener noreferrer">Medium</a>
-      <a href="https://t.me/giofahreza" target="_blank" rel="noopener noreferrer">Contact</a>
-    </div>
-  </div>
-</footer>"""
+        return self.render_template("{% include site-footer.html %}", {})
 
     def blog_index(self, page: dict[str, object]) -> str:
         cards = []
@@ -647,13 +684,13 @@ class LocalJekyllRenderer:
 </main>"""
 
     def resume_page(self, page: dict[str, object]) -> str:
-        resume_download = str(page.get("resume_download", "/assets/resume.md"))
+        resume_download = str(page.get("resume_download", "/resume/content/complete.md"))
         resume_source = (self.root / resume_download.lstrip("/")).resolve()
 
         try:
             resume_source.relative_to(self.root)
         except ValueError:
-            resume_source = self.root / "assets" / "resume.md"
+            resume_source = self.root / "resume" / "content" / "complete.md"
 
         if resume_source.exists() and resume_source.is_file():
             resume_html = markdown_to_html(read_text(resume_source))
@@ -700,7 +737,7 @@ class LocalJekyllRenderer:
             metadata.setdefault("layout", "post")
             metadata.setdefault("body_class", "site-body")
             metadata.setdefault("nav_active", "/blog/")
-            metadata.setdefault("stylesheets", ["/assets/blog.css"])
+            metadata.setdefault("stylesheets", ["/assets/css/blog.css"])
             metadata["url"] = url
             posts.append(
                 {
@@ -749,8 +786,8 @@ class LocalJekyllRenderer:
     def author_name(self) -> str:
         author = self.config.get("author")
         if isinstance(author, dict):
-            return str(author.get("name", self.config.get("title", "Giofahreza Asady")))
-        return str(self.config.get("title", "Giofahreza Asady"))
+            return str(author.get("name", self.config.get("title", "The Code Indonesia")))
+        return str(self.config.get("title", "The Code Indonesia"))
 
 
 class GitHubPagesHandler(http.server.SimpleHTTPRequestHandler):
@@ -831,7 +868,7 @@ def main() -> None:
 
     print(f"Serving {root}")
     print(f"Local URL: http://{args.host}:{port}/")
-    print("Clean URLs enabled: /resume/, direct targeted resumes, and /tools/")
+    print("Clean URLs enabled, for example /who/, /tools/, /uuid-generator and /resume/")
 
     try:
         server.serve_forever()

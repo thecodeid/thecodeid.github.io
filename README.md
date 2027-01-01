@@ -1,86 +1,61 @@
-# giofahreza.github.io
+# thecode.id
 
-Welcome to the repository for [giofahreza.com](https://giofahreza.com), the personal technology portfolio of Giofahreza Asady. It covers software engineering, AI systems, business applications, cybersecurity, and IT operations.
+Source of [thecode.id](https://thecode.id), the website of The Code Indonesia: programming courses, mentorship, custom software, browser-based developer tools, and the portfolio of the person behind it.
 
-![Website Screenshot](https://giofahreza.com/assets/img/work/personal-website.png)
+Built with [Jekyll](https://jekyllrb.com) and published by GitHub Actions to GitHub Pages on every push to `master`.
 
+## Where things are
 
-## Table of Contents
-- [About](#about)
-- [Features](#features)
-- [Technologies](#technologies)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [License](#license)
-- [Contact](#contact)
+Folder names follow the URL they serve.
 
-## About
-This website serves as my digital portfolio, blog, and browser-based developer toolbox. It is built with a focus on simplicity, responsiveness, and performance.
+| Folder or file | What it is | URL |
+| --- | --- | --- |
+| `index.html` | Homepage; its sections are in `_includes/home/` | `/` |
+| `who/` | "Who behind this?" portfolio page | `/who/` |
+| `blog/`, `_posts/` | Blog index and the Markdown posts | `/blog/` |
+| `tools/` | Developer tools; one file per tool in `tools/pages/` | `/tools/`, `/uuid-generator`, ... |
+| `resume/` | Resume pages; the text is Markdown in `resume/content/` | `/resume/` |
+| `legal/` | Terms and privacy policy | `/tos/`, `/tos.html`, `/policy.html` |
+| `game/` | Situbondo Messenger, a separate Vite + Three.js project | `/game/` |
+| `admin/` | Sveltia CMS for editing blog posts in the browser | `/admin/` |
+| `redirects/` | Old addresses that forward to new ones | `/portfolio.html`, `/tools.html` |
+| `standalone/` | Self-contained pages that nothing links to | `/components/*.html` |
 
-## Features
-- **Responsive Design**: Optimized for viewing on all devices.
-- **Projects Showcase**: Detailed descriptions of my projects and contributions.
-- **Developer Tools**: Browser-only tools under `/tools/`.
-- **Jekyll Blog**: Markdown posts under `_posts/`, published under `/blog/`.
-- **CMS Admin**: Optional Sveltia CMS editor under `/admin/`.
+Shared building blocks:
 
-## Technologies
-- **HTML5**
-- **CSS3**
-- **JavaScript**
-- **Jekyll**: For blog layouts, posts, and clean routes.
-- **Markdown**: For writing blog posts and documentation.
+| Folder or file | What it is |
+| --- | --- |
+| `_config.yml` | Site name, domain, and defaults |
+| `_data/navigation.yml` | Top menu items |
+| `_layouts/` | Page shells: `landing` (homepage, terms), `default` (blog, resume), `tool`, `legal` |
+| `_includes/` | Reusable pieces: header, footer, loader, homepage sections |
+| `assets/css/`, `assets/js/` | Our own styles and scripts, one file per area |
+| `assets/img/` | Images, grouped by where they are used; `brand/` holds the logo |
+| `assets/vendor/` | Third-party code: CopyGen theme and Font Awesome |
+| `scripts/` | Local preview without Ruby |
 
-## Installation
-To run this project locally, follow these steps:
+## Run it locally
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/giofahreza/giofahreza.github.io.git
-2. Navigate to the project directory:
-   ```bash
-   cd giofahreza.github.io
-3. Install dependencies:
-   ```bash
-   bundle install
-   ```
-4. Run website:
-   ```bash
-   bundle exec jekyll serve
-   ```
-5. Open:
-   ```text
-   http://localhost:4000
-   ```
+```bash
+bundle install
+bundle exec jekyll serve
+```
 
-If Ruby/Jekyll is not installed and you only need to test static pages locally, use:
+Open <http://localhost:4000>.
+
+Without Ruby, use the lightweight preview instead. It prints the address to open:
 
 ```bash
 python3 scripts/serve-local.py
 ```
 
-This local server checks ports `8100`, `8101`, and `8102`, then uses the first available port. It also mimics GitHub Pages clean URLs for `/resume/`, the direct targeted résumé URLs, and `/tools/`.
+Neither command builds the game. See [`game/README.md`](game/README.md) for that.
 
-## Usage
-- Updating pages: edit the relevant HTML file.
-- Updating tools: edit `tools/index.html`, `assets/tools.css`, and `assets/tools.js`.
-- Writing blog posts: add Markdown files to `_posts/`.
-- Browser editing: open `/admin/` and authenticate with a GitHub token that can write to this repository.
-- Customization: customize the theme by editing the CSS.
+## Common edits
 
-## Contributing
-I welcome contributions to improve this website. To contribute, follow these steps:
-1. Fork the repository.
-2. Create a new branch (git checkout -b feature-branch).
-3. Make your changes and commit them (git commit -m 'Add new feature').
-4. Push to the branch (git push origin feature-branch).
-5. Open a pull request.
-
-## License
-This project is licensed under the MIT License. See the LICENSE file for details.
-
-## Contact
-Feel free to reach out to me on [LinkedIn](https://linkedin.com/in/giofahreza).
-
-Thank you for visiting my repository. If you find this project useful or interesting, please consider giving it a star ⭐️!
+- **Homepage text or prices:** `_includes/home/`. The pay-as-you-go calculator is `assets/js/home.js`.
+- **New blog post:** add `_posts/YYYY-MM-DD-title.md`, or use `/admin/`.
+- **Menu:** `_data/navigation.yml`.
+- **New tool:** add the logic to `assets/js/tools.js` and a page in `tools/pages/`.
+- **Moving a page:** keep its `permalink`, or add a page in `redirects/`.
+- **Domain:** change `url` in `_config.yml` and `CNAME`, then set the custom domain in the repository's **Settings > Pages**. Deployments from GitHub Actions ignore the `CNAME` file.

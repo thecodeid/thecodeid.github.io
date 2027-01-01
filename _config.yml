@@ -1,16 +1,25 @@
-title: Giofahreza Asady
-description: Technology portfolio covering software engineering, AI systems, business applications, cybersecurity, and IT operations.
+# Site identity
+title: The Code Indonesia
+description: Free programming courses, private mentorship, custom software, and browser-based developer tools.
 brand_label: Software · AI · IT Systems
-url: https://giofahreza.com
+url: https://thecode.id
 baseurl: ""
-timezone: Asia/Jakarta
 lang: en-US
-permalink: /blog/:year/:month/:day/:title/
-nav_asset_version: 20260729h
+timezone: Asia/Jakarta
 
 author:
-  name: Giofahreza Asady
-  url: https://giofahreza.com
+  name: The Code Indonesia
+  url: https://thecode.id
+
+# Blog posts: /blog/2026/07/28/post-title/
+permalink: /blog/:year/:month/:day/:title/
+
+# Bump after changing assets/css/nav.css or assets/js/nav.js (cache busting)
+nav_asset_version: 20270101a
+
+# Markdown files without front matter (resume sources) are plain downloads, not pages
+optional_front_matter:
+  enabled: false
 
 defaults:
   - scope:
@@ -20,46 +29,40 @@ defaults:
       layout: post
       body_class: site-body
       stylesheets:
-        - /assets/blog.css
+        - /assets/css/blog.css
   - scope:
       path: "blog"
     values:
       layout: blog
       body_class: site-body
       stylesheets:
-        - /assets/blog.css
+        - /assets/css/blog.css
   - scope:
-      path: "tool-pages"
+      path: "tools/pages"
     values:
       layout: tool
       nav_active: /tools/
       body_class: tools-body
       theme_color: "#111111"
       stylesheets:
-        - /assets/tools.css?v=20260729c
+        - /assets/css/tools.css?v=20260729c
       scripts:
         - https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js
-        - /assets/tools.js?v=20260830a
+        - /assets/js/tools.js?v=20270101a
 
+# Not part of the Jekyll build (game/ is built by Vite, see .github/workflows/pages.yml)
 exclude:
-  - .git
-  - .DS_Store
+  - game
+  - scripts
+  - vendor
+  - README.md
+  - Gemfile
+  - Gemfile.lock
   - .bundle
   - .jekyll-cache
   - .jekyll-metadata
-  - .playwright-mcp
   - .sass-cache
-  - Gemfile
-  - Gemfile.lock
-  - game
-  - README.md
-  - reference-current.png
-  - reference-mobile-current.png
-  - scripts
-  - stage-desktop-mid-before.png
-  - stage-desktop-settled-before.png
-  - stage-desktop-start-before.png
-  - stage-mobile-mid-before.png
-  - stage-mobile-settled-before.png
-  - stage-mobile-start-before.png
-  - vendor
+  - .playwright-mcp
+  - .DS_Store
+  - reference-*.png
+  - stage-*-before.png

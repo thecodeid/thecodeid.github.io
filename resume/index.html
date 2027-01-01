@@ -1,0 +1,17 @@
+---
+layout: resume
+title: Complete Career Profile
+description: Complete career profile of Giofahreza Asady across software engineering, AI systems, business applications, cybersecurity, and IT operations.
+permalink: /resume/
+nav_active: /resume/
+body_class: resume-page
+theme_color: "#172033"
+stylesheets:
+  - /assets/css/resume.css?v=20260830a
+resume_download: /resume/content/complete.md
+author: Giofahreza Asady
+resume_aria: Complete career profile of Giofahreza Asady
+---
+
+{% capture resume_markdown %}{% include_relative content/complete.md %}{% endcapture %}
+{{ resume_markdown | markdownify }}

@@ -10,7 +10,7 @@ excerpt: "How this site now ships useful developer tools and a blog without a ba
 nav_active: /blog/
 body_class: site-body
 stylesheets:
-  - /assets/blog.css
+  - /assets/css/blog.css
 ---
 
 GitHub Pages is enough for more than a portfolio. With careful browser APIs and static routing, a personal site can also host practical developer tools and a blog without adding a server.
