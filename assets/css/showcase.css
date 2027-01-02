@@ -83,49 +83,6 @@
   will-change: transform;
 }
 
-.portfolio-portrait {
-  position: absolute;
-  top: 48%;
-  left: 50%;
-  z-index: 5;
-  width: clamp(260px, 25vw, 360px);
-  margin: 0;
-  transform: translate3d(-50%, -38%, 0);
-}
-
-.portfolio-portrait::before {
-  content: "";
-  position: absolute;
-  inset: 16% -14% -8%;
-  z-index: -1;
-  border: 1px solid rgba(246, 247, 251, 0.12);
-  background:
-    linear-gradient(135deg, rgba(117, 199, 160, 0.14), rgba(17, 21, 29, 0.96)),
-    #11151d;
-}
-
-.portfolio-portrait img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 0.78;
-  object-fit: cover;
-  object-position: center;
-  filter: contrast(1.08);
-}
-
-.portfolio-portrait figcaption {
-  position: absolute;
-  left: max(-28vw, -310px);
-  bottom: 26px;
-  display: grid;
-  gap: 6px;
-  color: #f6f7fb;
-  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
-  font-size: clamp(22px, 2.7vw, 38px);
-  line-height: 0.95;
-  text-transform: uppercase;
-}
-
 .portfolio-editorial__statement {
   position: absolute;
   left: 50%;
@@ -886,20 +843,16 @@ body.is-stage-preview-open {
 }
 
 @media (max-width: 1020px) {
-  .portfolio-portrait {
-    top: 50%;
-    width: clamp(250px, 36vw, 380px);
+  .portfolio-editorial {
+    min-height: min(100svh, 720px);
   }
-
-  .portfolio-portrait figcaption {
-    left: max(-22vw, -210px);
-  }
-
 }
 
 @media (max-width: 760px) {
   .portfolio-editorial {
-    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: min(100svh, 600px);
     padding-top: 98px;
     padding-bottom: 42px;
   }
@@ -913,27 +866,13 @@ body.is-stage-preview-open {
     line-height: 0.78;
   }
 
-  .portfolio-portrait {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: min(310px, calc(100% - 64px));
-    margin: 24px auto 0;
-    transform: none;
-  }
-
-  .portfolio-portrait figcaption {
-    position: static;
-    margin-top: 16px;
-    font-size: 28px;
-  }
-
   .portfolio-editorial__statement {
     position: relative;
     bottom: auto;
     left: auto;
     width: auto;
-    margin: 24px 0 0;
+    margin: auto 0 0;
+    padding-top: 24px;
     text-align: left;
     transform: none;
   }
@@ -1022,10 +961,6 @@ body.is-stage-preview-open {
 }
 
 @media (max-width: 480px) {
-  .portfolio-editorial {
-    min-height: 900px;
-  }
-
   .portfolio-editorial__count {
     top: 96px;
   }
