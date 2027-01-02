@@ -559,6 +559,11 @@ class LocalJekyllRenderer:
 
         for item in self.navigation:
             label = escape_text(item.get("label", ""))
+            children = [child for child in item.get("children") or [] if isinstance(child, dict)]
+            if children:
+                links.append(self.nav_menu(label, children, page_url, nav_active))
+                continue
+
             url = str(item.get("url", ""))
             if item.get("external"):
                 links.append(
@@ -591,6 +596,22 @@ class LocalJekyllRenderer:
     </nav>
   </div>
 </header>"""
+
+    def nav_menu(self, label: str, children: list[dict[str, object]], page_url: str, nav_active: str) -> str:
+        links = []
+        any_active = False
+        for child in children:
+            url = str(child.get("url", ""))
+            is_active = nav_active == url or page_url.startswith(url)
+            any_active = any_active or is_active
+            class_attr = ' class="is-active"' if is_active else ""
+            links.append(f'<a{class_attr} href="{escape_attr(url)}">{escape_text(child.get("label", ""))}</a>')
+
+        toggle_class = "global-nav__toggle is-active" if any_active else "global-nav__toggle"
+        return f"""<div class="global-nav__group">
+        <button class="{toggle_class}" type="button" aria-expanded="false" aria-controls="globalNav{label}">{label}<span class="global-nav__arrow" aria-hidden="true"></span></button>
+        <div id="globalNav{label}" class="global-nav__menu">{' '.join(links)}</div>
+      </div>"""
 
     def site_footer(self) -> str:
         return self.render_template("{% include site-footer.html %}", {})

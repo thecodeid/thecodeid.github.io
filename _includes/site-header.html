@@ -14,6 +14,23 @@
     </button>
     <nav id="globalNav" class="global-nav" aria-label="Primary navigation">
       {% for item in site.data.navigation.items %}
+        {% if item.children %}
+          {% assign is_active = false %}
+          {% for child in item.children %}
+            {% if page.nav_active == child.url or page.url contains child.url %}
+              {% assign is_active = true %}
+            {% endif %}
+          {% endfor %}
+          <div class="global-nav__group">
+            <button class="global-nav__toggle{% if is_active %} is-active{% endif %}" type="button" aria-expanded="false" aria-controls="globalNav{{ item.label }}">{{ item.label }}<span class="global-nav__arrow" aria-hidden="true"></span></button>
+            <div id="globalNav{{ item.label }}" class="global-nav__menu">
+              {% for child in item.children %}
+                <a{% if page.nav_active == child.url or page.url contains child.url %} class="is-active"{% endif %} href="{{ child.url | relative_url }}">{{ child.label }}</a>
+              {% endfor %}
+            </div>
+          </div>
+          {% continue %}
+        {% endif %}
         {% assign is_active = false %}
         {% unless item.external %}
           {% if page.nav_active == item.url %}

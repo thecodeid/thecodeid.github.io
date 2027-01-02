@@ -15,7 +15,7 @@ author:
 permalink: /blog/:year/:month/:day/:title/
 
 # Bump after changing assets/css/nav.css or assets/js/nav.js (cache busting)
-nav_asset_version: 20270101a
+nav_asset_version: 20270102a
 
 # Markdown files without front matter (resume sources) are plain downloads, not pages
 optional_front_matter:

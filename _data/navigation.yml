@@ -3,8 +3,20 @@ items:
     url: /who/
   - label: Notes
     url: /blog/
+  # An item with children becomes a dropdown. Dev is this site's tools/ folder;
+  # the others are separate repositories served at thecode.id/<repository>/.
   - label: Tools
-    url: /tools/
+    children:
+      - label: Dev
+        url: /tools/
+      - label: PDF
+        url: /pdf/
+      - label: Image
+        url: /image/
+      - label: Paint
+        url: /paint/
+      - label: Mermaid
+        url: /mermaid/
   - label: Game
     url: /game/
   - label: Resume

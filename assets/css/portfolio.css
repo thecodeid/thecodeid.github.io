@@ -57,7 +57,8 @@ body.portfolio-page img {
 }
 
 .portfolio-page .global-brand,
-.portfolio-page .global-nav a {
+.portfolio-page .global-nav a,
+.portfolio-page .global-nav__toggle {
   color: inherit;
 }
 
@@ -73,7 +74,8 @@ body.portfolio-page img {
   color: #aeb6c7;
 }
 
-.portfolio-page .global-nav a {
+.portfolio-page .global-nav a,
+.portfolio-page .global-nav__toggle {
   border-radius: 0;
   background: transparent;
   color: inherit;
@@ -83,13 +85,20 @@ body.portfolio-page img {
   text-transform: uppercase;
 }
 
-.portfolio-page .global-nav a::before {
+.portfolio-page .global-nav a::before,
+.portfolio-page .global-nav__toggle::before {
   content: "[";
   margin-right: 8px;
   color: #7b8495;
 }
 
-.portfolio-page .global-nav a::after {
+.portfolio-page .global-nav__menu a::before,
+.portfolio-page .global-nav__menu a::after {
+  content: none;
+}
+
+.portfolio-page .global-nav > a::after,
+.portfolio-page .global-nav__toggle::after {
   content: "]";
   margin-left: 8px;
   color: #7b8495;
@@ -97,7 +106,11 @@ body.portfolio-page img {
 
 .portfolio-page .global-nav a:hover,
 .portfolio-page .global-nav a:focus-visible,
-.portfolio-page .global-nav a.is-active {
+.portfolio-page .global-nav a.is-active,
+.portfolio-page .global-nav__toggle:hover,
+.portfolio-page .global-nav__toggle:focus-visible,
+.portfolio-page .global-nav__toggle.is-active,
+.portfolio-page .global-nav__toggle[aria-expanded="true"] {
   border-color: transparent;
   background: transparent;
   color: #75c7a0;

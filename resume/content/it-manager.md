@@ -137,7 +137,7 @@ April 2018 - September 2018
 ### IO Gateway - AI Account Routing Platform
 
 GitHub Repository: <https://github.com/thecodeid/io-gateway>
-Live Website: <https://gateway.giofahreza.com/>
+Live Website: <https://thecode.id/io-gateway/>
 
 - Designed and delivered a centralized Rust platform that consolidates multiple AI providers and accounts behind one API for Codex CLI, Claude Code, and OpenAI-compatible clients.
 - Implemented operational controls for account-aware load balancing, priority routing, quota and failure tracking, failover, scoped access, usage monitoring, and dashboard-based administration.
@@ -152,7 +152,7 @@ GitHub Repository: <https://github.com/thecodeid/io-workbench>
 ### GitVault - Local-First Password Manager
 
 GitHub Repository: <https://github.com/thecodeid/gitvault>
-Live Website: <https://gitvault.giofahreza.com/>
+Live Website: <https://thecode.id/gitvault/>
 
 - Developed a cross-platform Flutter and Dart information-security product for encrypted notes, passwords, TOTP codes, and SSH credentials across web, Android, and desktop.
 - Implemented zero-knowledge synchronization using on-device XChaCha20-Poly1305 encryption and user-owned private GitHub repositories that store only ciphertext, supported by biometric and PIN access, device recovery, autofill, and clipboard safeguards.

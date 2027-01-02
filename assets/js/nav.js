@@ -70,6 +70,14 @@
       nav.id = index === 0 ? "globalNav" : `globalNav${index + 1}`;
     }
 
+    const menuToggles = Array.from(nav.querySelectorAll(".global-nav__toggle"));
+
+    const openMenu = (openToggle) => {
+      menuToggles.forEach((menuToggle) => {
+        menuToggle.setAttribute("aria-expanded", String(menuToggle === openToggle));
+      });
+    };
+
     header.classList.add(jsClass);
     toggle.setAttribute("aria-controls", nav.id);
 
@@ -77,6 +85,7 @@
       header.classList.toggle(openClass, isOpen);
       toggle.setAttribute("aria-expanded", String(isOpen));
       toggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      openMenu(null);
     };
 
     setOpen(false);
@@ -86,7 +95,11 @@
     });
 
     nav.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
+      const menuToggle = event.target.closest(".global-nav__toggle");
+
+      if (menuToggle) {
+        openMenu(menuToggle.getAttribute("aria-expanded") === "true" ? null : menuToggle);
+      } else if (event.target.closest("a")) {
         setOpen(false);
       }
     });
@@ -99,6 +112,12 @@
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
+        const openToggle = menuToggles.find((menuToggle) => menuToggle.getAttribute("aria-expanded") === "true");
+
+        if (openToggle && openToggle.parentElement.contains(document.activeElement)) {
+          openToggle.focus();
+        }
+
         setOpen(false);
       }
     });
