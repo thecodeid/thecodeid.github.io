@@ -17,6 +17,7 @@ Folder names follow the URL they serve.
 | `resume/` | Resume pages; the text is Markdown in `resume/content/` | `/resume/` |
 | `legal/` | Terms and privacy policy | `/tos/`, `/tos.html`, `/policy.html` |
 | `game/` | Situbondo Messenger, a separate Vite + Three.js project | `/game/` |
+| _other repositories_ | `thecodeid/io-gateway` and `thecodeid/io-workbench`, added by the deploy workflow | `/gateway/`, `/workbench/` |
 | `admin/` | Sveltia CMS for editing blog posts in the browser | `/admin/` |
 | `redirects/` | Old addresses that forward to new ones | `/portfolio.html`, `/tools.html` |
 | `standalone/` | Self-contained pages that nothing links to | `/components/*.html` |

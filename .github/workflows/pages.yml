@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - master
+  # Picks up changes to the project sites below.
+  schedule:
+    - cron: "17 19 * * *"
   workflow_dispatch:
 
 permissions:
@@ -54,6 +57,25 @@ jobs:
           rm -rf _site/game
           mkdir -p _site/game
           cp -R game/dist/. _site/game/
+
+      # Project sites that live in their own repositories.
+      - name: Checkout IO Gateway
+        uses: actions/checkout@v7
+        with:
+          repository: thecodeid/io-gateway
+          path: projects/io-gateway
+
+      - name: Checkout IO Workbench
+        uses: actions/checkout@v7
+        with:
+          repository: thecodeid/io-workbench
+          path: projects/io-workbench
+
+      - name: Add project sites
+        run: |
+          cp -R projects/io-gateway/site _site/gateway
+          node projects/io-gateway/scripts/apply-pages-base.mjs _site/gateway /gateway
+          bash projects/io-workbench/scripts/build-pages.sh _site/workbench /workbench
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
